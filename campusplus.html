@@ -3,7 +3,6 @@
 <head>
     <title>My Attendance Tracker</title>
     <style>
-        /* Changed to more standard colors a human would pick */
         body {
             background-color: #121212;
             color: white;
@@ -25,7 +24,6 @@
             margin: auto;
         }
 
-        /* Simplified tabs */
         .tabs { margin-bottom: 20px; }
         .tabs button {
             padding: 10px;
@@ -34,9 +32,9 @@
             border: none;
             cursor: pointer;
             margin-right: 5px;
-        }.tabs button.active { background: #6200ee; }
+        }
+        .tabs button.active { background: #6200ee; }
 
-        /* More "standard" card styling */
         .sub-card {
             background: #252525;
             padding: 15px;
@@ -85,7 +83,6 @@
 </div>
 
 <script>
-    // Simplified data - "present" and "total" are more natural names
     let points = 250;
     let myClasses = [
         { name: "Data Structures", present: 12, total: 15 },
@@ -93,7 +90,6 @@
         { name: "UI/UX Design", present: 15, total: 15 }
     ];
 
-    // Check for saved data
     if(localStorage.getItem('myAppSavedData')) {
         let saved = JSON.parse(localStorage.getItem('myAppSavedData'));
         points = saved.p;
@@ -108,19 +104,15 @@
         for(let i=0; i < myClasses.length; i++) {
             let item = myClasses[i];
             let perc = Math.floor((item.present / item.total) * 100);
-            
-            // HUMAN LOGIC: Instead of a complex formula, humans often use 
-            // simple "if/else" checks or basic trial-and-error math.
+
             let msg = "";
             let msgClass = "safe";
 
             if(perc < 75) {
                 msgClass = "warning";
-                // Simple calculation: how many classes to get back to 75%
                 let need = Math.ceil((0.75 * item.total - item.present) / 0.25);
                 msg = "Need to attend: " + need + " more";
             } else {
-                // How many can I skip? (The "lazy student" calculation)
                 let canSkip = Math.floor((item.present / 0.75) - item.total);
                 msg = canSkip > 0 ? "Can skip: " + canSkip : "Don't skip!";
             }
@@ -136,7 +128,6 @@
             `;
         }
 
-        // Save
         localStorage.setItem('myAppSavedData', JSON.stringify({p: points, c: myClasses}));
     }
 
@@ -150,13 +141,11 @@
     }
 
     function showTab(name) {
-        // Human style: manual toggle
         document.getElementById('tracker-section').className = 'hidden';
         document.getElementById('upload-section').className = 'hidden';
         document.getElementById('store-section').className = 'hidden';
         document.getElementById(name + '-section').className = '';
-        
-        // Fix button colors
+
         document.getElementById('btn1').className = '';
         document.getElementById('btn2').className = '';
         document.getElementById('btn3').className = '';
